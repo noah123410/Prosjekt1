@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>SwipeDate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login-btn {
+            background: #ff4d6d;
+            color: white;
+            width: 100%;
+        }
+
+        .profile {
+            display: none;
+        }
+
+        .card {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .card h2 {
+            margin: 10px 0 5px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .dislike {
+            background: #ccc;
+        }
+
+        .like {
+            background: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="login">
+        <h1>SwipeDate</h1>
+        <input type="text" id="username" placeholder="Skriv navnet ditt">
+        <button class="login-btn" onclick="login()">Logg inn</button>
+    </div>
+
+    <!-- APP -->
+    <div id="app" class="profile">
+        <h2 id="welcome"></h2>
+
+        <div class="card">
+            <h2 id="profileName"></h2>
+            <p id="profileAge"></p>
+            <p id="profileBio"></p>
+        </div>
+
+        <div class="buttons">
+            <button class="dislike" onclick="dislike()">❌</button>
+            <button class="like" onclick="like()">❤️</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const profiles = [
+        { name: "Emma", age: 24, bio: "Elsker reiser og kaffe ☕" },
+        { name: "Jonas", age: 27, bio: "Trening og god mat 🍕" },
+        { name: "Sara", age: 22, bio: "Student, glad i musikk 🎶" }
+    ];
+
+    let currentProfile = 0;
+
+    function login() {
+        const name = document.getElementById("username").value;
+        if (!name) {
+            alert("Skriv inn navn");
+            return;
+        }
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        document.getElementById("welcome").innerText = "Hei, " + name + " 👋";
+
+        loadProfile();
+    }
+
+    function loadProfile() {
+        if (currentProfile >= profiles.length) {
+            document.querySelector(".card").innerHTML = "<h2>Ingen flere profiler</h2>";
+            return;
+        }
+
+        const p = profiles[currentProfile];
+        document.getElementById("profileName").innerText = p.name;
+        document.getElementById("profileAge").innerText = "Alder: " + p.age;
+        document.getElementById("profileBio").innerText = p.bio;
+    }
+
+    function like() {
+        console.log("Likte:", profiles[currentProfile].name);
+        currentProfile++;
+        loadProfile();
+    }
+
+    function dislike() {
+        console.log("Avviste:", profiles[currentProfile].name);
+        currentProfile++;
+        loadProfile();
+    }
+</script>
+
+</body>
+</html>
